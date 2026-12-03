@@ -5,7 +5,7 @@ Subject: [PATCH] Build changes & rebrand
 
 
 diff --git a/build.gradle b/build.gradle
-index f8bcba94745b2889183155c9a743254463cf6e74..233d2b92c8300e00069ba35a41213eb4d7573f42 100644
+index 375047a2005bf09de5b224c50a6ddbf796d78d70..7e3fd06674603927a73bdc7f30b01a4227d88a76 100644
 --- a/build.gradle
 +++ b/build.gradle
 @@ -5,10 +5,9 @@ plugins {
@@ -43,7 +43,7 @@ index f8bcba94745b2889183155c9a743254463cf6e74..233d2b92c8300e00069ba35a41213eb4
  } else {
  	version = baseVersion + '.local'
  }
-@@ -191,68 +188,29 @@ java {
+@@ -193,68 +190,29 @@ java {
  	targetCompatibility = JavaVersion.VERSION_25
  }
  
@@ -118,7 +118,7 @@ index f8bcba94745b2889183155c9a743254463cf6e74..233d2b92c8300e00069ba35a41213eb4
  			implementationClass = 'net.fabricmc.loom.LoomRepositoryPlugin'
  		}
  	}
-@@ -332,9 +290,9 @@ publishing {
+@@ -334,9 +292,9 @@ publishing {
  						Node dependencies = root.appendChild(document.createElement('dependencies'))
  						Node dependency = dependencies.appendChild(document.createElement('dependency'))
  						Node groupId = dependency.appendChild(document.createElement('groupId'))
@@ -130,7 +130,7 @@ index f8bcba94745b2889183155c9a743254463cf6e74..233d2b92c8300e00069ba35a41213eb4
  						Node version = dependency.appendChild(document.createElement('version'))
  						version.setTextContent(markerDependencyVersion)
  					})
-@@ -344,13 +302,13 @@ publishing {
+@@ -346,13 +304,13 @@ publishing {
  	}
  	repositories {
  		maven {
@@ -163,10 +163,13 @@ index 77f7890f5d30c7924f42c79249367f01fdf83318..98d29a89d5a63711eb7dff6b876e540a
  	sourcesJar.dependsOn task
  }
 diff --git a/settings.gradle b/settings.gradle
-index 6b14589d1bf1551d4376ed710f3fd73e434c4580..ba0694a30a5a47529f65ba0b159c38d04ddb9c3f 100644
+index 1ea546e2ed8dc7c6531ed407424a33a51a33acba..1d83de6706a295eef4cd15273703b6d161a90dd1 100644
 --- a/settings.gradle
 +++ b/settings.gradle
-@@ -1,4 +1,4 @@
+@@ -7,7 +7,7 @@ pluginManagement {
+ 	}
+ }
+ 
 -rootProject.name = name
 +rootProject.name = "quiet-fabric-loom" // quiet
  

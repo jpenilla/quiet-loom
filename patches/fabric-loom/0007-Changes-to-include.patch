@@ -89,7 +89,7 @@ index 7723e3986bd721c6ac2f64a202e55bf2690d8efe..e1445efbbc88c1d31f92591b040d0b99
  				Constants.Configurations.INCLUDE_INTERNAL
  		);
 diff --git a/src/main/java/net/fabricmc/loom/util/Constants.java b/src/main/java/net/fabricmc/loom/util/Constants.java
-index 2ad189e8ee4b8d2e759012dd17b89d9cf8c78505..5e4ad895647f6f618dfabbd8d3c2f1b6d1b92546 100644
+index 5379a9992d1f080b82f89665090115816d3caf6d..faad6164a20ad389b030dbf7bc9ad54fe2e1932b 100644
 --- a/src/main/java/net/fabricmc/loom/util/Constants.java
 +++ b/src/main/java/net/fabricmc/loom/util/Constants.java
 @@ -52,6 +52,7 @@ public class Constants {
