@@ -45,10 +45,10 @@ index 3f748b582358796c9b394ce29aa548bab63a4e4d..56080e12995a715e0c3aa7b923fbcfd2
  
  		jarTask.configure(task -> {
 diff --git a/src/main/java/net/fabricmc/loom/configuration/LoomConfigurations.java b/src/main/java/net/fabricmc/loom/configuration/LoomConfigurations.java
-index e693b8fba5a0329217783fe08b8a878ef900a357..0594e55d0b7720571667b96afebd42d5faf59f9e 100644
+index 84e1cbe1762bff2d113231404346cd1b1af06af1..4e0fdc926a79fa8dca67027712f3479113336885 100644
 --- a/src/main/java/net/fabricmc/loom/configuration/LoomConfigurations.java
 +++ b/src/main/java/net/fabricmc/loom/configuration/LoomConfigurations.java
-@@ -83,6 +83,7 @@ public abstract class LoomConfigurations implements Runnable {
+@@ -82,6 +82,7 @@ public abstract class LoomConfigurations implements Runnable {
  		registerNonTransitive(Constants.Configurations.MINECRAFT, Role.NONE);
  
  		register(Constants.Configurations.INCLUDE, Role.NONE);
@@ -57,10 +57,10 @@ index e693b8fba5a0329217783fe08b8a878ef900a357..0594e55d0b7720571667b96afebd42d5
  		extendsFrom(JavaPlugin.COMPILE_ONLY_CONFIGURATION_NAME, Constants.Configurations.MAPPING_CONSTANTS);
  
 diff --git a/src/main/java/net/fabricmc/loom/task/NonRemappedJarTaskConfiguration.java b/src/main/java/net/fabricmc/loom/task/NonRemappedJarTaskConfiguration.java
-index a78fce50d4fdd79ff807b13e1256c318902d9b9c..91ca3d727af42d287088a7042b257f43854de396 100644
+index d57792c1c2b1c467a6d515dafdc85387acadf700..124d1af3772c0956caa0df7c4e70129611b03a04 100644
 --- a/src/main/java/net/fabricmc/loom/task/NonRemappedJarTaskConfiguration.java
 +++ b/src/main/java/net/fabricmc/loom/task/NonRemappedJarTaskConfiguration.java
-@@ -71,10 +71,9 @@ public class NonRemappedJarTaskConfiguration {
+@@ -69,10 +69,9 @@ public class NonRemappedJarTaskConfiguration {
  			task.usesService(manifestServiceProvider);
  		});
  
@@ -73,10 +73,10 @@ index a78fce50d4fdd79ff807b13e1256c318902d9b9c..91ca3d727af42d287088a7042b257f43
  				Constants.Configurations.INCLUDE_INTERNAL
  		);
 diff --git a/src/main/java/net/fabricmc/loom/task/RemapTaskConfiguration.java b/src/main/java/net/fabricmc/loom/task/RemapTaskConfiguration.java
-index 7723e3986bd721c6ac2f64a202e55bf2690d8efe..e1445efbbc88c1d31f92591b040d0b99ac61c669 100644
+index ab894bc00a15b7b8f0602ec4831855b70c05dccd..c33382caadc71452f9478b7e4e35dbcc6d459b7a 100644
 --- a/src/main/java/net/fabricmc/loom/task/RemapTaskConfiguration.java
 +++ b/src/main/java/net/fabricmc/loom/task/RemapTaskConfiguration.java
-@@ -95,10 +95,9 @@ public abstract class RemapTaskConfiguration implements Runnable {
+@@ -94,10 +94,9 @@ public abstract class RemapTaskConfiguration implements Runnable {
  		// must not be lazy to ensure that the prepare tasks get setup for other projects to depend on.
  		// Being lazy also breaks maven publishing, see: https://github.com/FabricMC/fabric-loom/issues/1023
  		getTasks().create(REMAP_JAR_TASK_NAME, RemapJarTask.class, remapJarTaskAction);
@@ -155,7 +155,7 @@ index 0000000000000000000000000000000000000000..5198e1875d15da865e9fdf956d19888d
 +	}
 +}
 diff --git a/src/test/groovy/net/fabricmc/loom/test/integration/IncludedJarsTest.groovy b/src/test/groovy/net/fabricmc/loom/test/integration/IncludedJarsTest.groovy
-index e92b518548082c94621095ab48d692056091c899..4f44a1c4394d1ff06eac26f6379785e983ce418d 100644
+index 22b74206e936e747865382661bee8a0db1666089..a37b4b7ea751c37477dcfdb240733e6429855dc6 100644
 --- a/src/test/groovy/net/fabricmc/loom/test/integration/IncludedJarsTest.groovy
 +++ b/src/test/groovy/net/fabricmc/loom/test/integration/IncludedJarsTest.groovy
 @@ -52,6 +52,11 @@ class IncludedJarsTest extends Specification implements GradleProjectTestTrait {

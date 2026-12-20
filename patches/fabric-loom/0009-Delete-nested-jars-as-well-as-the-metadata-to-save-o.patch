@@ -6,7 +6,7 @@ Subject: [PATCH] Delete nested jars as well as the metadata to save on disk
 
 
 diff --git a/src/main/java/net/fabricmc/loom/configuration/mods/ModProcessor.java b/src/main/java/net/fabricmc/loom/configuration/mods/ModProcessor.java
-index d1cdb01184ef92469236f2f661c221447307f19d..16d98bd32e8215bf630b28be0d15f1d5db3ce85e 100644
+index 26926c53a57bc6ab26a140c726cac4cf192d8205..458e14b7d544dbbc5b9a8f3cf6641891d07395bf 100644
 --- a/src/main/java/net/fabricmc/loom/configuration/mods/ModProcessor.java
 +++ b/src/main/java/net/fabricmc/loom/configuration/mods/ModProcessor.java
 @@ -131,6 +131,7 @@ public class ModProcessor {

@@ -5,7 +5,7 @@ Subject: [PATCH] Build changes & rebrand
 
 
 diff --git a/build.gradle b/build.gradle
-index 375047a2005bf09de5b224c50a6ddbf796d78d70..7e3fd06674603927a73bdc7f30b01a4227d88a76 100644
+index c5aca56da49edacacf486819082ce996e9acb793..53aadcfe454d55168d63eadc20db1629a1713a6d 100644
 --- a/build.gradle
 +++ b/build.gradle
 @@ -5,10 +5,9 @@ plugins {
@@ -19,15 +19,15 @@ index 375047a2005bf09de5b224c50a6ddbf796d78d70..7e3fd06674603927a73bdc7f30b01a42
 -	alias(libs.plugins.spotless)
 +	// quiet - remove checkstyle
  	alias(libs.plugins.retry)
+ 	alias(libs.plugins.remote.sign)
  }
- 
-@@ -22,16 +21,14 @@ tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).all {
+@@ -23,16 +22,14 @@ tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).all {
  	}
  }
  
 -group = 'net.fabricmc'
 +group = 'xyz.jpenilla' // quiet
- def baseVersion = '1.19'
+ def baseVersion = '1.20'
  
  def ENV = System.getenv()
 -if (ENV.BUILD_NUMBER) {
@@ -43,7 +43,7 @@ index 375047a2005bf09de5b224c50a6ddbf796d78d70..7e3fd06674603927a73bdc7f30b01a42
  } else {
  	version = baseVersion + '.local'
  }
-@@ -193,68 +190,29 @@ java {
+@@ -208,68 +205,29 @@ java {
  	targetCompatibility = JavaVersion.VERSION_25
  }
  
@@ -58,12 +58,12 @@ index 375047a2005bf09de5b224c50a6ddbf796d78d70..7e3fd06674603927a73bdc7f30b01a42
 -	groovy {
 -		importOrder('java', 'javax', '', 'net.fabricmc', '\\#')
 -		licenseHeaderFile(rootProject.file("HEADER")).yearSeparator("-")
--		// greclipse()
+-		greclipse()
 -	}
 -
 -	groovyGradle {
 -		target 'src/**/*.gradle', '*.gradle'
--		// greclipse()
+-		greclipse()
 -	}
 -
 -	kotlin {
@@ -118,7 +118,7 @@ index 375047a2005bf09de5b224c50a6ddbf796d78d70..7e3fd06674603927a73bdc7f30b01a42
  			implementationClass = 'net.fabricmc.loom.LoomRepositoryPlugin'
  		}
  	}
-@@ -334,9 +292,9 @@ publishing {
+@@ -349,9 +307,9 @@ publishing {
  						Node dependencies = root.appendChild(document.createElement('dependencies'))
  						Node dependency = dependencies.appendChild(document.createElement('dependency'))
  						Node groupId = dependency.appendChild(document.createElement('groupId'))
@@ -130,7 +130,7 @@ index 375047a2005bf09de5b224c50a6ddbf796d78d70..7e3fd06674603927a73bdc7f30b01a42
  						Node version = dependency.appendChild(document.createElement('version'))
  						version.setTextContent(markerDependencyVersion)
  					})
-@@ -346,13 +304,13 @@ publishing {
+@@ -361,13 +319,13 @@ publishing {
  	}
  	repositories {
  		maven {
@@ -163,10 +163,10 @@ index 77f7890f5d30c7924f42c79249367f01fdf83318..98d29a89d5a63711eb7dff6b876e540a
  	sourcesJar.dependsOn task
  }
 diff --git a/settings.gradle b/settings.gradle
-index 1ea546e2ed8dc7c6531ed407424a33a51a33acba..1d83de6706a295eef4cd15273703b6d161a90dd1 100644
+index 9ca32465e562686c337b4122832f75c714adf7d5..bf9db63fc6f6eb5bbe30e1124f057ba19843749e 100644
 --- a/settings.gradle
 +++ b/settings.gradle
-@@ -7,7 +7,7 @@ pluginManagement {
+@@ -11,7 +11,7 @@ pluginManagement {
  	}
  }
  
@@ -189,10 +189,10 @@ index b3e14661bf3008d3abea20e464552a36eb3633f6..8b785a9845cd01f28a24930db184d2e7
  	@Override
  	public void apply(Project project) {
 diff --git a/src/main/java/net/fabricmc/loom/LoomGradlePlugin.java b/src/main/java/net/fabricmc/loom/LoomGradlePlugin.java
-index 1c416b3066197ac6b5a0c36b096e323faeba1198..0c6504581ddcdaa4eab8720f14e801c3c9453d79 100644
+index bb54324255e1130daa8ad4aae74b11f53ea64d71..a3978423e81ced22b27645e41b4cfde86f60af4c 100644
 --- a/src/main/java/net/fabricmc/loom/LoomGradlePlugin.java
 +++ b/src/main/java/net/fabricmc/loom/LoomGradlePlugin.java
-@@ -51,7 +51,7 @@ import net.fabricmc.loom.util.LibraryLocationLogger;
+@@ -52,7 +52,7 @@ import net.fabricmc.loom.util.LibraryLocationLogger;
  import net.fabricmc.loom.util.OneDrive;
  
  public class LoomGradlePlugin implements Plugin<PluginAware> {
@@ -201,7 +201,7 @@ index 1c416b3066197ac6b5a0c36b096e323faeba1198..0c6504581ddcdaa4eab8720f14e801c3
  	public static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
  	public static final String LOOM_VERSION = Objects.requireNonNullElse(LoomGradlePlugin.class.getPackage().getImplementationVersion(), "0.0.0+unknown");
  
-@@ -79,7 +79,7 @@ public class LoomGradlePlugin implements Plugin<PluginAware> {
+@@ -80,7 +80,7 @@ public class LoomGradlePlugin implements Plugin<PluginAware> {
  	}
  
  	private void apply(Project project) {

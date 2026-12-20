@@ -5,7 +5,7 @@ Subject: [PATCH] Reduce log spam when sources fail to fully remap
 
 
 diff --git a/src/main/java/net/fabricmc/loom/util/SourceRemapper.java b/src/main/java/net/fabricmc/loom/util/SourceRemapper.java
-index 85348ebb041bc0a40f147d38e6fc23f50a8477a3..5788d49416eeba8a657e9f5899a8da0d8f470e2a 100644
+index 433a73a46dc2dc2e2ee07402c33d0840ab78aded..b46490a929b7fab06000fcd835e9fce137b738ed 100644
 --- a/src/main/java/net/fabricmc/loom/util/SourceRemapper.java
 +++ b/src/main/java/net/fabricmc/loom/util/SourceRemapper.java
 @@ -38,6 +38,7 @@ import org.cadixdev.mercury.Mercury;

@@ -5,10 +5,10 @@ Subject: [PATCH] Don't change output directories of original jars
 
 
 diff --git a/src/main/java/net/fabricmc/loom/task/RemapTaskConfiguration.java b/src/main/java/net/fabricmc/loom/task/RemapTaskConfiguration.java
-index 2587d3ed68495cdf3c48863811f0c3992f2cf65a..10f60346fa6f6f7cf60c741285ba2e3d12a2e045 100644
+index 846e9700fb848ff7e6df0ddc278f6a574a067945..da5ebde37d53077a8980c0abdf943926bc051835 100644
 --- a/src/main/java/net/fabricmc/loom/task/RemapTaskConfiguration.java
 +++ b/src/main/java/net/fabricmc/loom/task/RemapTaskConfiguration.java
-@@ -106,7 +106,7 @@ public abstract class RemapTaskConfiguration implements Runnable {
+@@ -105,7 +105,7 @@ public abstract class RemapTaskConfiguration implements Runnable {
  		// Configure the default jar task
  		getTasks().named(JavaPlugin.JAR_TASK_NAME, AbstractArchiveTask.class).configure(task -> {
  			task.getArchiveClassifier().convention("dev");
@@ -17,7 +17,7 @@ index 2587d3ed68495cdf3c48863811f0c3992f2cf65a..10f60346fa6f6f7cf60c741285ba2e3d
  		});
  
  		getTasks().named(BasePlugin.ASSEMBLE_TASK_NAME).configure(task -> task.dependsOn(getTasks().named(REMAP_JAR_TASK_NAME)));
-@@ -186,7 +186,7 @@ public abstract class RemapTaskConfiguration implements Runnable {
+@@ -185,7 +185,7 @@ public abstract class RemapTaskConfiguration implements Runnable {
  				final Jar sourcesJarTask = (Jar) sourcesTask;
  
  				sourcesJarTask.getArchiveClassifier().convention("dev-sources");
@@ -26,11 +26,11 @@ index 2587d3ed68495cdf3c48863811f0c3992f2cf65a..10f60346fa6f6f7cf60c741285ba2e3d
  				task.getArchiveClassifier().convention("sources");
  
  				task.dependsOn(sourcesJarTask);
-diff --git a/src/test/groovy/net/fabricmc/loom/test/integration/MixinApSimpleTest.groovy b/src/test/groovy/net/fabricmc/loom/test/integration/MixinApSimpleTest.groovy
-index ed0aaa9b29c3c8eee94757318f71340a4a165ea2..8d596334dea63ec9457ccdca131a5054df4360f9 100644
---- a/src/test/groovy/net/fabricmc/loom/test/integration/MixinApSimpleTest.groovy
-+++ b/src/test/groovy/net/fabricmc/loom/test/integration/MixinApSimpleTest.groovy
-@@ -47,7 +47,7 @@ class MixinApSimpleTest extends Specification implements GradleProjectTestTrait
+diff --git a/src/test/groovy/net/fabricmc/loom/test/integration/MixinAnnotationProcessorTest.groovy b/src/test/groovy/net/fabricmc/loom/test/integration/MixinAnnotationProcessorTest.groovy
+index 3222af91724a160669b31420ac452c02d1646fa0..4db36b77f1b57925783d2090cbaa5e6365cc8063 100644
+--- a/src/test/groovy/net/fabricmc/loom/test/integration/MixinAnnotationProcessorTest.groovy
++++ b/src/test/groovy/net/fabricmc/loom/test/integration/MixinAnnotationProcessorTest.groovy
+@@ -48,7 +48,7 @@ class MixinAnnotationProcessorTest extends Specification implements GradleProjec
  		result.task(":build").outcome == SUCCESS
  
  		// verify the ref-map name is correctly generated

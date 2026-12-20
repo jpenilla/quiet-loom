@@ -5,10 +5,10 @@ Subject: [PATCH] Use set instead of convention in some cases
 
 
 diff --git a/src/main/java/net/fabricmc/loom/task/RemapTaskConfiguration.java b/src/main/java/net/fabricmc/loom/task/RemapTaskConfiguration.java
-index 10f60346fa6f6f7cf60c741285ba2e3d12a2e045..7723e3986bd721c6ac2f64a202e55bf2690d8efe 100644
+index da5ebde37d53077a8980c0abdf943926bc051835..ab894bc00a15b7b8f0602ec4831855b70c05dccd 100644
 --- a/src/main/java/net/fabricmc/loom/task/RemapTaskConfiguration.java
 +++ b/src/main/java/net/fabricmc/loom/task/RemapTaskConfiguration.java
-@@ -177,6 +177,12 @@ public abstract class RemapTaskConfiguration implements Runnable {
+@@ -176,6 +176,12 @@ public abstract class RemapTaskConfiguration implements Runnable {
  
  			boolean finalCanRemap = canRemap;
  
@@ -21,7 +21,7 @@ index 10f60346fa6f6f7cf60c741285ba2e3d12a2e045..7723e3986bd721c6ac2f64a202e55bf2
  			remapSourcesTask.configure(task -> {
  				if (!finalCanRemap) {
  					task.setEnabled(false);
-@@ -184,9 +190,6 @@ public abstract class RemapTaskConfiguration implements Runnable {
+@@ -183,9 +189,6 @@ public abstract class RemapTaskConfiguration implements Runnable {
  				}
  
  				final Jar sourcesJarTask = (Jar) sourcesTask;

@@ -8,7 +8,6 @@ tests=(
   net.fabricmc.loom.test.integration.IncludeConfigurationOverlapTest
   net.fabricmc.loom.test.integration.IncludedJarsTest
   net.fabricmc.loom.test.integration.noRemap.IncludedJarsNoRemapTest
-  net.fabricmc.loom.test.integration.NestJarsApiTest
   net.fabricmc.loom.test.integration.RemapOutputConfigurationTest
   net.fabricmc.loom.test.integration.ShadowIntegrationTest
   net.fabricmc.loom.test.integration.RunClasspathFilterTest

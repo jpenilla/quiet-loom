@@ -62,7 +62,7 @@ index 0b4c82604cf030342fa9394400a3aa1ab128239d..81ef5df1ce6a8feb874c7492bfe00012
  		nestJarsAction.getJars().from(jars);
  		task.getInputs().files(nestJarsAction.getJars()); // I don't think @InputFiles works, so to be sure add the jars to the task input anyway.
 diff --git a/src/main/java/net/fabricmc/loom/task/NonRemappedJarTaskConfiguration.java b/src/main/java/net/fabricmc/loom/task/NonRemappedJarTaskConfiguration.java
-index 91ca3d727af42d287088a7042b257f43854de396..a51aaecdf6df4c208fc7f93296c83ebfc6b2d865 100644
+index 124d1af3772c0956caa0df7c4e70129611b03a04..8d778b55f899977b38e83d765908eaaa1c56cc4b 100644
 --- a/src/main/java/net/fabricmc/loom/task/NonRemappedJarTaskConfiguration.java
 +++ b/src/main/java/net/fabricmc/loom/task/NonRemappedJarTaskConfiguration.java
 @@ -30,9 +30,11 @@ import java.util.Collections;
@@ -77,7 +77,7 @@ index 91ca3d727af42d287088a7042b257f43854de396..a51aaecdf6df4c208fc7f93296c83ebf
  import org.gradle.jvm.tasks.Jar;
  
  import net.fabricmc.loom.LoomGradleExtension;
-@@ -60,16 +62,7 @@ public class NonRemappedJarTaskConfiguration {
+@@ -58,16 +60,7 @@ public class NonRemappedJarTaskConfiguration {
  	public void configure() {
  		final Provider<JarManifestService> manifestServiceProvider = JarManifestService.get(project);
  
@@ -95,7 +95,7 @@ index 91ca3d727af42d287088a7042b257f43854de396..a51aaecdf6df4c208fc7f93296c83ebf
  
  		IncludeConfigurations.nestDefaultJars(
  				project,
-@@ -78,9 +71,28 @@ public class NonRemappedJarTaskConfiguration {
+@@ -76,9 +69,28 @@ public class NonRemappedJarTaskConfiguration {
  				Constants.Configurations.INCLUDE_INTERNAL
  		);
  
@@ -125,10 +125,10 @@ index 91ca3d727af42d287088a7042b257f43854de396..a51aaecdf6df4c208fc7f93296c83ebf
  		if (!extension.areEnvironmentSourceSetsSplit()) {
  			return Collections.emptyList();
 diff --git a/src/main/java/net/fabricmc/loom/task/RemapTaskConfiguration.java b/src/main/java/net/fabricmc/loom/task/RemapTaskConfiguration.java
-index e1445efbbc88c1d31f92591b040d0b99ac61c669..71cf2bc684fe235d15fb3c0850e4029cd7294203 100644
+index c33382caadc71452f9478b7e4e35dbcc6d459b7a..1f17ab20555937cfdeb993f1af8718d9afcd3ea8 100644
 --- a/src/main/java/net/fabricmc/loom/task/RemapTaskConfiguration.java
 +++ b/src/main/java/net/fabricmc/loom/task/RemapTaskConfiguration.java
-@@ -101,6 +101,14 @@ public abstract class RemapTaskConfiguration implements Runnable {
+@@ -100,6 +100,14 @@ public abstract class RemapTaskConfiguration implements Runnable {
  				Constants.Task.PROCESS_INCLUDE_JARS,
  				Constants.Configurations.INCLUDE_INTERNAL
  		);
